@@ -8,13 +8,6 @@ export const initialTreeData: TreeNode[] = [
     level: 'Level A',
     children: [
       {
-        id: 'B',
-        label: 'Level A',
-        level: 'Level A',
-        hasChildren: true,
-        isLoaded: false,
-      },
-      {
         id: 'C',
         label: 'Level A',
         level: 'Level A',
@@ -45,8 +38,6 @@ export const initialTreeData: TreeNode[] = [
   },
 ];
 
-
-// Simulate API call for lazy loading
 export const fetchChildNodes = (parentId: string): Promise<TreeNode[]> => {
   return new Promise((resolve) => {
     setTimeout(() => {

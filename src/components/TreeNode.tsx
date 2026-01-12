@@ -108,7 +108,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               border: projectedDepth !== undefined ? '2px dashed #2196F3' : 'none',
             }}
           >
-            {/* Drag Handle */}
             <div
               {...attributes}
               {...listeners}
@@ -122,8 +121,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
             >
               <GripVertical size={16} color="#999" />
             </div>
-
-            {/* Expand/Collapse Button */}
             <button
               onClick={handleToggle}
               disabled={!hasChildren || isLoading}
@@ -145,7 +142,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               )}
             </button>
 
-            {/* Node Icon */}
             <div
               style={{
                 width: '32px',
@@ -163,7 +159,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               {node.id.charAt(0).toUpperCase()}
             </div>
 
-            {/* Node Label or Edit Input */}
             {isEditing ? (
               <input
                 type="text"
@@ -219,8 +214,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               </span>
             )}
           </div>
-
-          {/* Add Child Input */}
           {isAddingChild && (
             <div style={{ marginLeft: `${(depth + 1) * INDENTATION}px`, marginTop: '8px' }}>
               <input
@@ -252,7 +245,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
         </td>
 
         <td style={{ padding: '8px', textAlign: 'right' }}>
-          {/* Action Buttons */}
           <div style={{ display: 'flex', gap: '4px', justifyContent: 'flex-end' }}>
             <button
               onClick={() => setIsAddingChild(true)}

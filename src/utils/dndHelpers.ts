@@ -1,6 +1,6 @@
 import { TreeNode } from '../types/tree.types';
 
-export const INDENTATION = 40; // pixels per level
+export const INDENTATION = 40;
 export const MAX_DEPTH = 10;
 
 export interface FlatNode {
@@ -10,8 +10,6 @@ export interface FlatNode {
   parentId: string | null;
   index: number;
 }
-
-// Flatten tree to array with depth info
 export function flatten(
   tree: TreeNode[],
   parentId: string | null = null,
@@ -34,20 +32,17 @@ export function flatten(
   }, []);
 }
 
-// Rebuild tree from flat array
 export function buildTree(flatNodes: FlatNode[]): TreeNode[] {
   const nodeMap = new Map<string, TreeNode>();
   const rootNodes: TreeNode[] = [];
 
-  // Create all nodes
   flatNodes.forEach((flat) => {
     nodeMap.set(flat.id, { ...flat.item, children: [] });
   });
 
-  // Build tree structure
   flatNodes.forEach((flat) => {
     const node = nodeMap.get(flat.id)!;
-    
+
     if (flat.parentId === null) {
       rootNodes.push(node);
     } else {
@@ -58,13 +53,11 @@ export function buildTree(flatNodes: FlatNode[]): TreeNode[] {
       }
     }
   });
-
-  // Clean up empty children arrays
   const cleanChildren = (nodes: TreeNode[]): TreeNode[] => {
     return nodes.map(node => ({
       ...node,
-      children: node.children && node.children.length > 0 
-        ? cleanChildren(node.children) 
+      children: node.children && node.children.length > 0
+        ? cleanChildren(node.children)
         : undefined,
     }));
   };
@@ -72,7 +65,6 @@ export function buildTree(flatNodes: FlatNode[]): TreeNode[] {
   return cleanChildren(rootNodes);
 }
 
-// Get subtree range (for moving entire subtrees)
 export function getSubtreeRange(
   flat: FlatNode[],
   index: number
@@ -87,12 +79,10 @@ export function getSubtreeRange(
   return { start: index, end };
 }
 
-// Clamp value between min and max
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(Math.max(value, min), max);
 }
 
-// Project where a node will be placed based on mouse position
 export function projectPlacement(
   flatNodes: FlatNode[],
   activeNode: FlatNode,
@@ -100,7 +90,7 @@ export function projectPlacement(
   offsetX: number
 ): { depth: number; parentId: string | null; insertIndex: number } {
   const dragDepth = Math.round(offsetX / INDENTATION);
-  
+
   if (overIndex === 0) {
     return { depth: 0, parentId: null, insertIndex: 0 };
   }
@@ -108,9 +98,8 @@ export function projectPlacement(
   const overNode = flatNodes[overIndex - 1];
   let projectedDepth = clamp(overNode.depth + dragDepth, 0, MAX_DEPTH);
 
-  // Find valid parent at projected depth
   let parentId: string | null = null;
-  
+
   for (let i = overIndex - 1; i >= 0; i--) {
     if (flatNodes[i].depth < projectedDepth) {
       parentId = flatNodes[i].id;
@@ -129,7 +118,6 @@ export function projectPlacement(
   };
 }
 
-// Check if reparenting is allowed
 export function canReparent(
   draggedId: string,
   targetParentId: string | null,
@@ -137,7 +125,6 @@ export function canReparent(
 ): boolean {
   if (draggedId === targetParentId) return false;
 
-  // Check if target is a descendant of dragged
   const isDescendant = (parentId: string, childId: string | null): boolean => {
     if (childId === null) return false;
     if (parentId === childId) return true;
@@ -151,7 +138,6 @@ export function canReparent(
   return !isDescendant(draggedId, targetParentId);
 }
 
-// Insert block of nodes at specified index
 export function insertBlock(
   flatNodes: FlatNode[],
   block: FlatNode[],

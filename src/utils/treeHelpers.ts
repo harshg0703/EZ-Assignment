@@ -68,17 +68,14 @@ export function regenerateIds(nodes: TreeNode[], depth = 0, parentPrefix = ''): 
     let newId: string;
 
     if (depth === 0) {
-      // Root level: unique IDs but all show as "Level A"
       newId = `${getLevelLetter(depth)}-${index}-${Date.now()}`;
     } else {
-      // Child nodes: hierarchical IDs
       newId = `${parentPrefix}-${getLevelLetter(depth)}-${index}`;
     }
 
     return {
       ...node,
       id: newId,
-      // Preserve existing label if it's custom, otherwise use "Level A"
       label: node.label || 'Level A',
       level: 'Level A',
       children: node.children ? regenerateIds(node.children, depth + 1, newId) : undefined,

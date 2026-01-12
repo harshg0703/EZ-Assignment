@@ -79,7 +79,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
     }
   };
 
-  // Circle color based on depth
   const getNodeColor = (depth: number): string => {
     const colors = ['#2196F3', '#4CAF50', '#FF9800', '#9C27B0', '#F44336', '#00BCD4', '#8BC34A', '#FFC107'];
     return colors[depth % colors.length];
@@ -105,7 +104,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               border: projectedDepth !== undefined ? '2px dashed #2196F3' : 'none',
             }}
           >
-            {/* Drag Handle */}
             <div
               {...attributes}
               {...listeners}
@@ -120,7 +118,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               <GripVertical size={16} color="#999" />
             </div>
 
-            {/* Expand/Collapse Button */}
             <button
               onClick={handleToggle}
               disabled={!hasChildren || isLoading}
@@ -142,7 +139,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               )}
             </button>
 
-            {/* Node Icon */}
             <div
               style={{
                 width: '32px',
@@ -160,7 +156,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
               {depthLetter}
             </div>
 
-            {/* Node Label or Edit Input */}
             {isEditing ? (
               <input
                 type="text"
@@ -217,7 +212,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
             )}
           </div>
 
-          {/* Add Child Input */}
           {isAddingChild && (
             <div style={{ marginLeft: `${(depth + 1) * INDENTATION}px`, marginTop: '8px' }}>
               <input
@@ -249,7 +243,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
         </td>
 
         <td style={{ padding: '8px', textAlign: 'right' }}>
-          {/* Action Buttons */}
           <div style={{ display: 'flex', gap: '4px', justifyContent: 'flex-end' }}>
             <button
               onClick={() => setIsAddingChild(true)}
@@ -296,7 +289,6 @@ const TreeNodeComponent: React.FC<TreeNodeProps> = ({
   );
 };
 
-// Main TreeView Component
 const TreeView: React.FC = () => {
   const [treeData, setTreeData] = useState<TreeNode[]>(initialTreeData);
   const [expandedNodes, setExpandedNodes] = useState<Set<string>>(new Set(['A']));
@@ -399,7 +391,6 @@ const TreeView: React.FC = () => {
       const regeneratedTree = regenerateIds(updatedTree);
       setTreeData(regeneratedTree);
 
-      // Find the new parent ID after regeneration
       const findNewParentId = (nodes: TreeNode[], oldId: string): string | null => {
         for (const node of nodes) {
           if (node.id === oldId || (oldId.includes('-') && node.id.startsWith(oldId.split('-')[0]))) {
@@ -553,7 +544,6 @@ const TreeView: React.FC = () => {
         ...withoutBlock.slice(projection.insertIndex),
       ];
 
-      // Rebuild tree and regenerate IDs based on hierarchy
       const rebuiltTree = buildTree(newFlat);
       const regeneratedTree = regenerateIds(rebuiltTree);
 
